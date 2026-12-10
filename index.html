@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Melow DC — Des sites déjà raccordés pour datacenters de 3 à 10 MW</title>
+<meta name="description" content="Melow DC repère des bâtiments et des terrains déjà raccordés au réseau électrique et vérifie qu'un datacenter de 3 à 10 MW peut s'y installer.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%231B1D1F'/%3E%3Cg fill='none' stroke='%23EEEBE5' stroke-width='3.5'%3E%3Crect x='7' y='7' width='14' height='14'/%3E%3Crect x='27' y='7' width='14' height='14'/%3E%3Crect x='7' y='27' width='14' height='14'/%3E%3C/g%3E%3Crect x='27' y='27' width='14' height='14' fill='%23D9703F' stroke='%23D9703F' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root { --beton: #EEEBE5; --graphite: #1B1D1F; --cuivre: #B5562B; --cuivre-clair: #D9703F; --ardoise: #5E6368; --filet: #d6d1c6; --quadri: #ddd8cc; --blanc: #fff;
+          --sans: "Space Grotesk", "Avenir Next", "Helvetica Neue", Arial, sans-serif; --mono: "IBM Plex Mono", Menlo, monospace; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--beton); color: var(--graphite); font-family: var(--sans); font-size: 17px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 26px; letter-spacing: -0.035em; line-height: 1; text-decoration: none; }
+  .logo small { font: 500 .32em/1 var(--mono); letter-spacing: .08em; color: var(--cuivre); margin-left: 2px; }
+  .eyebrow { font: 500 12.5px/1 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--cuivre); margin: 0 0 18px; }
+
+  header { border-bottom: 1px solid var(--filet); background: var(--beton); position: sticky; top: 0; z-index: 5; }
+  header .wrap { display: flex; justify-content: space-between; align-items: center; height: 68px; }
+  nav { display: flex; gap: 26px; font-size: 15px; }
+  nav a { text-decoration: none; color: var(--ardoise); }
+  nav a:hover { color: var(--graphite); }
+  nav a.cta { color: var(--graphite); font-weight: 500; border-bottom: 2px solid var(--cuivre); }
+
+  .hero { background-image: linear-gradient(var(--quadri) 1px, transparent 1px), linear-gradient(90deg, var(--quadri) 1px, transparent 1px); background-size: 36px 36px; border-bottom: 1px solid var(--filet); }
+  .hero .wrap { padding-top: 92px; padding-bottom: 96px; }
+  h1 { font-size: clamp(38px, 6vw, 66px); line-height: 1.03; letter-spacing: -0.035em; font-weight: 700; margin: 0 0 24px; max-width: 16ch; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--cuivre); }
+  .hero p.lede { font-size: 19px; max-width: 58ch; margin: 0 0 32px; }
+  .btn { display: inline-block; background: var(--graphite); color: var(--beton); text-decoration: none; padding: 14px 24px; font-weight: 500; font-size: 16px; border: 0; border-radius: 2px; cursor: pointer; font-family: var(--sans); }
+  .btn:hover { background: var(--cuivre); }
+
+  section { padding: 76px 0; border-bottom: 1px solid var(--filet); }
+  h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 30px; max-width: 22ch; }
+  .note { color: var(--ardoise); font-size: 15px; margin: 22px 0 0; max-width: 70ch; }
+
+  .echelle { display: grid; grid-template-columns: 1fr 1fr 1.3fr; border: 1.5px solid var(--graphite); }
+  .echelle div { padding: 24px 24px 26px; border-right: 1.5px solid var(--graphite); }
+  .echelle div:last-child { border-right: 0; background: var(--cuivre); color: var(--blanc); }
+  .echelle b { display: block; font: 500 24px/1.1 var(--mono); letter-spacing: -0.03em; margin-bottom: 12px; }
+  .echelle p { margin: 0; font-size: 15.5px; line-height: 1.5; }
+
+  .trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .trois .n { font: 500 15px/1 var(--mono); color: var(--cuivre); display: block; margin-bottom: 14px; padding-top: 14px; border-top: 1.5px solid var(--graphite); }
+  .trois h3 { font-size: 23px; letter-spacing: -0.02em; margin: 0 0 8px; line-height: 1.15; }
+  .trois p { margin: 0; font-size: 16px; }
+
+  .sombre { background: var(--graphite); color: var(--beton); border-bottom: 0; }
+  .sombre .eyebrow { color: var(--cuivre-clair); }
+  .sombre .trois .n { border-color: var(--ardoise); color: var(--cuivre-clair); }
+
+  .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+  .deux p { margin: 0 0 14px; max-width: 52ch; }
+
+  form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; max-width: 720px; }
+  label { display: block; font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ardoise); margin-bottom: 8px; }
+  input, textarea { width: 100%; font: inherit; font-size: 16px; padding: 12px 14px; border: 1.5px solid var(--graphite); border-radius: 2px; background: var(--blanc); color: var(--graphite); }
+  input:focus, textarea:focus { outline: 3px solid var(--cuivre-clair); outline-offset: 1px; }
+  .plein { grid-column: 1 / -1; }
+  form .bas { grid-column: 1 / -1; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  form small { color: var(--ardoise); font-size: 14px; }
+
+  footer { padding: 34px 0 44px; font-size: 14.5px; color: var(--ardoise); }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 820px) {
+    nav a:not(.cta) { display: none; }
+    .hero .wrap { padding-top: 56px; padding-bottom: 60px; }
+    section { padding: 52px 0; }
+    .echelle, .trois, .deux, form { grid-template-columns: 1fr; }
+    .echelle div { border-right: 0; border-bottom: 1.5px solid var(--graphite); }
+    .echelle div:last-child { border-bottom: 0; }
+    .trois { gap: 28px; } .deux { gap: 8px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Melow DC">
+      <svg width="30" height="30" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="5" width="16" height="16" stroke="#1B1D1F" stroke-width="3.5"/><rect x="27" y="5" width="16" height="16" stroke="#1B1D1F" stroke-width="3.5"/><rect x="5" y="27" width="16" height="16" stroke="#1B1D1F" stroke-width="3.5"/><rect x="27" y="27" width="16" height="16" fill="#B5562B" stroke="#B5562B" stroke-width="3.5"/></svg>
+      <span>melow<small>dc</small></span>
+    </a>
+    <nav>
+      <a href="#cible">Notre cible</a>
+      <a href="#methode">Ce que nous faisons</a>
+      <a href="#apports">Ce que ces sites apportent</a>
+      <a class="cta" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Sites pour datacenters · 3 à 10 MW · France</p>
+    <h1>Des sites déjà raccordés, <em>vérifiés</em> avant d'arriver sur le marché</h1>
+    <p class="lede">Nous repérons des bâtiments et des terrains qui ont déjà leur raccordement électrique et nous vérifions sur le terrain qu'un datacenter peut s'y installer. Nous en faisons un dossier qu'un hébergeur, un opérateur ou un investisseur peut instruire sans perdre de temps.</p>
+    <a class="btn" href="#contact">Nous contacter</a>
+  </div>
+</div>
+
+<section id="cible">
+  <div class="wrap">
+    <p class="eyebrow">Où nous nous plaçons</p>
+    <h2>Notre cible: de 3 à 10 MW</h2>
+    <div class="echelle">
+      <div><b>Quelques baies</b><p>La colocation dans des datacenters existants. L'offre existe déjà.</p></div>
+      <div><b>Autour de 1 MW</b><p>Des sociétés de services, des industriels et des loueurs de GPU cherchent de la capacité en ville. Nous suivons cette demande de près, car elle manque de sites prêts.</p></div>
+      <div><b>De 3 à 10 MW</b><p>C'est là que nous travaillons : des sites existants raccordés, proches de centres urbains, loués entiers ou par lot. La puissance y est déjà disponible, ce qui évite d'attendre un raccordement neuf.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="methode">
+  <div class="wrap">
+    <p class="eyebrow">Méthode</p>
+    <h2>Ce que nous faisons</h2>
+    <div class="trois">
+      <div><span class="n">01</span><h3>Repérer</h3><p>Des sites qui ont déjà la puissance électrique: anciens ateliers, entrepôts, immeubles d'activité, parcelles proches d'un poste.</p></div>
+      <div><span class="n">02</span><h3>Vérifier</h3><p>Règles d'urbanisme, capacité réelle du réseau, fibre, structure du bâtiment, contraintes réglementaires. Sur pièces, puis sur place.</p></div>
+      <div><span class="n">03</span><h3>Sécuriser</h3><p>Nous discutons avec le propriétaire et la mairie pour établir l'acceptabilité locale du projet, jusqu'à obtenir un dossier qu'un hébergeur ou un investisseur peut instruire.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="apports" class="sombre">
+  <div class="wrap">
+    <p class="eyebrow">Pour un hébergeur, un opérateur, un investisseur</p>
+    <h2>Ce que ces sites apportent</h2>
+    <div class="trois">
+      <div><span class="n">Délai</span><h3>Un délai court</h3><p>La puissance électrique est déjà là, alors qu'un raccordement neuf prend plusieurs années.</p></div>
+      <div><span class="n">Emplacement</span><h3>En ville ou à ses portes</h3><p>De quoi ajouter un site dans une région où vous êtes déjà, ou rapprocher la capacité de vos clients.</p></div>
+      <div><span class="n">Dossier</span><h3>Un dossier vérifié, énergie comprise</h3><p>Nous contrôlons et documentons chaque contrainte avant de présenter un site.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap deux">
+    <div>
+      <p class="eyebrow">Énergie</p>
+      <h2>Électricité renouvelable et batteries</h2>
+    </div>
+    <div style="padding-top:34px">
+      <p>Nous étudions une alimentation renouvelable quand le site s'y prête ou quand le client le demande: production solaire sur place ou à proximité, ou contrat d'achat direct auprès d'un producteur.</p>
+      <p>Un stockage par batteries peut être dimensionné avec le projet. Il sécurise l'alimentation et absorbe les pointes de consommation.</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Contact</p>
+    <h2>Nous écrire</h2>
+    <p style="max-width:62ch;margin:0 0 30px">Vous êtes hébergeur, opérateur ou investisseur et vous cherchez de la capacité entre 3 et 10 MW en France. Dites-nous dans quelles zones et avec quelles exigences, nous vous répondons sous 2 jours ouvrés.</p>
+    <form id="f">
+      <div><label for="nom">Nom</label><input id="nom" name="nom" required autocomplete="name"></div>
+      <div><label for="societe">Société</label><input id="societe" name="societe" required autocomplete="organization"></div>
+      <div class="plein"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
+      <div class="plein"><label for="message">Votre besoin</label><textarea id="message" name="message" rows="5" required placeholder="Zones, puissance, calendrier…"></textarea></div>
+      <div class="bas"><button class="btn" type="submit">Envoyer</button><small>Vos coordonnées servent uniquement à vous répondre. Ou directement: <a href="mailto:contact@melowdc.com">contact@melowdc.com</a></small></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span class="logo" style="font-size:18px">
+      <svg width="20" height="20" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="5" y="5" width="16" height="16" stroke="#1B1D1F" stroke-width="3.5"/><rect x="27" y="5" width="16" height="16" stroke="#1B1D1F" stroke-width="3.5"/><rect x="5" y="27" width="16" height="16" stroke="#1B1D1F" stroke-width="3.5"/><rect x="27" y="27" width="16" height="16" fill="#B5562B" stroke="#B5562B" stroke-width="3.5"/></svg>
+      <span>melow<small>dc</small></span>
+    </span>
+    <span>Paris · Reims · <a href="mailto:contact@melowdc.com">contact@melowdc.com</a></span>
+  </div>
+</footer>
+
+<script>
+  // Le formulaire ouvre un email pré-rempli.
+  document.getElementById('f').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = function (id) { return document.getElementById(id).value.trim(); };
+    var corps = v('message') + '\n\n' + v('nom') + '\n' + v('societe') + '\n' + v('email');
+    location.href = 'mailto:contact@melowdc.com?subject=' + encodeURIComponent('Demande — ' + v('societe')) + '&body=' + encodeURIComponent(corps);
+  });
+</script>
+</body>
+</html>
