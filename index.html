@@ -35,6 +35,33 @@
   .btn { display: inline-block; background: var(--graphite); color: var(--beton); text-decoration: none; padding: 14px 24px; font-weight: 500; font-size: 16px; border: 0; border-radius: 2px; cursor: pointer; font-family: var(--sans); }
   .btn:hover { background: var(--cuivre); }
 
+
+  .hero .wrap { display: grid; grid-template-columns: 1.25fr .75fr; gap: 40px; align-items: center; }
+  .anim { justify-self: end; align-self: start; margin-top: -14px; width: 100%; max-width: 320px; }
+  /* État de repos = image finale (aussi sans animation). La classe « joue » lance une seule lecture. */
+  .anim { cursor: pointer; }
+  .anim text { font: 500 12.5px var(--mono); letter-spacing: .12em; fill: var(--cuivre); }
+  .anim rect { fill: transparent; stroke: #B5562B; stroke-width: 7; }
+  .anim rect.e4 { fill: #B5562B; }
+  .anim path { fill: none; stroke: #B5562B; stroke-width: 4; stroke-dasharray: 36; stroke-dashoffset: 0; }
+  .anim.joue rect, .anim.joue text, .anim.joue path { animation: 4.8s 1 both; }
+  @keyframes c1 { 0%,1% { fill: transparent; stroke: #1B1D1F } 4%,27% { fill: #B5562B; stroke: #B5562B } 30%,100% { fill: transparent; stroke: #B5562B } }
+  @keyframes l1 { 0%,22% { stroke-dashoffset: 36 } 29%,100% { stroke-dashoffset: 0 } }
+  @keyframes t1 { 0%,1% { opacity: 0 } 4%,100% { opacity: 1 } }
+  .anim.joue rect.e1 { animation-name: c1; } .anim.joue text.e1 { animation-name: t1; } .anim.joue path.e1 { animation-name: l1; }
+  @keyframes c2 { 0%,27% { fill: transparent; stroke: #1B1D1F } 30%,53% { fill: #B5562B; stroke: #B5562B } 56%,100% { fill: transparent; stroke: #B5562B } }
+  @keyframes l2 { 0%,48% { stroke-dashoffset: 36 } 55%,100% { stroke-dashoffset: 0 } }
+  @keyframes t2 { 0%,27% { opacity: 0 } 30%,100% { opacity: 1 } }
+  .anim.joue rect.e2 { animation-name: c2; } .anim.joue text.e2 { animation-name: t2; } .anim.joue path.e2 { animation-name: l2; }
+  @keyframes c3 { 0%,53% { fill: transparent; stroke: #1B1D1F } 56%,79% { fill: #B5562B; stroke: #B5562B } 82%,100% { fill: transparent; stroke: #B5562B } }
+  @keyframes l3 { 0%,74% { stroke-dashoffset: 36 } 81%,100% { stroke-dashoffset: 0 } }
+  @keyframes t3 { 0%,53% { opacity: 0 } 56%,100% { opacity: 1 } }
+  .anim.joue rect.e3 { animation-name: c3; } .anim.joue text.e3 { animation-name: t3; } .anim.joue path.e3 { animation-name: l3; }
+  @keyframes c4 { 0%,79% { fill: transparent; stroke: #1B1D1F } 82%,100% { fill: #B5562B; stroke: #B5562B } }
+  @keyframes t4 { 0%,79% { opacity: 0 } 82%,100% { opacity: 1 } }
+  .anim.joue rect.e4 { animation-name: c4; } .anim.joue text.e4 { animation-name: t4; } .anim.joue path.e4 { animation-name: l4; }
+  @media (prefers-reduced-motion: reduce) { .anim.joue * { animation: none !important; } }
+
   section { padding: 76px 0; border-bottom: 1px solid var(--filet); }
   h2 { font-size: clamp(28px, 3.6vw, 40px); line-height: 1.1; letter-spacing: -0.03em; margin: 0 0 30px; max-width: 22ch; }
   .note { color: var(--ardoise); font-size: 15px; margin: 22px 0 0; max-width: 70ch; }
@@ -72,7 +99,8 @@
     nav a:not(.cta) { display: none; }
     .hero .wrap { padding-top: 56px; padding-bottom: 60px; }
     section { padding: 52px 0; }
-    .echelle, .trois, .deux, form { grid-template-columns: 1fr; }
+    .echelle, .trois, .deux, form, .hero .wrap { grid-template-columns: 1fr; }
+    .anim { justify-self: start; max-width: 220px; margin-top: 0; }
     .echelle div { border-right: 0; border-bottom: 1.5px solid var(--graphite); }
     .echelle div:last-child { border-bottom: 0; }
     .trois { gap: 28px; } .deux { gap: 8px; }
@@ -98,10 +126,19 @@
 
 <div class="hero">
   <div class="wrap">
+    <div>
     <p class="eyebrow">Sites pour datacenters · 3 à 10 MW · France</p>
     <h1>Des sites déjà raccordés, <em>vérifiés</em> avant d'arriver sur le marché</h1>
     <p class="lede">Nous repérons des bâtiments et des terrains qui ont déjà leur raccordement électrique et nous vérifions sur le terrain qu'un datacenter peut s'y installer. Nous en faisons un dossier qu'un hébergeur, un opérateur ou un investisseur peut instruire sans perdre de temps.</p>
     <a class="btn" href="#contact">Nous contacter</a>
+    </div>
+    <svg class="anim joue" id="anim" viewBox="0 0 260 312" role="img" aria-label="Les quatre carrés du logo s'allument à tour de rôle et se relient : raccordé, vérifié, accepté, dérisqué">
+      <text class="e2" x="62" y="24" text-anchor="middle">VÉRIFIÉ</text><text class="e1" x="198" y="24" text-anchor="middle">RACCORDÉ</text>
+      <rect class="e2" x="12" y="40" width="100" height="100"/><rect class="e1" x="148" y="40" width="100" height="100"/>
+      <rect class="e3" x="12" y="176" width="100" height="100"/><rect class="e4" x="148" y="176" width="100" height="100"/>
+      <path class="e1" d="M148 90H112"/><path class="e2" d="M62 140V176"/><path class="e3" d="M112 226H148"/>
+      <text class="e3" x="62" y="302" text-anchor="middle">ACCEPTÉ</text><text class="e4" x="198" y="302" text-anchor="middle">DÉRISQUÉ</text>
+    </svg>
   </div>
 </div>
 
@@ -200,6 +237,19 @@
           b.disabled = false; b.textContent = 'Envoyer'; r.hidden = false;
           r.innerHTML = "L'envoi n'a pas abouti. Vous pouvez nous écrire directement à <a href=\"mailto:contact@melowdc.com\">contact@melowdc.com</a>."; });
     });
+  })();
+</script>
+<script>
+  // L'animation du haut de page joue une fois ; elle rejoue au survol ou au toucher.
+  (function () {
+    var a = document.getElementById('anim'), enCours = true;
+    setTimeout(function () { enCours = false; }, 4900);
+    function rejouer() {
+      if (enCours) return; enCours = true;
+      a.classList.remove('joue'); void a.getBoundingClientRect(); a.classList.add('joue');
+      setTimeout(function () { enCours = false; }, 4900);
+    }
+    a.addEventListener('mouseenter', rejouer); a.addEventListener('click', rejouer);
   })();
 </script>
 </body>
