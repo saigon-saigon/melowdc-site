@@ -44,6 +44,7 @@
   .anim rect { fill: transparent; stroke: #B5562B; stroke-width: 7; }
   .anim rect.e4 { fill: #B5562B; }
   .anim path { fill: none; stroke: #B5562B; stroke-width: 4; stroke-dasharray: 36; stroke-dashoffset: 0; }
+  .anim.attente rect { fill: transparent !important; stroke: #1B1D1F; } .anim.attente text { opacity: 0; } .anim.attente path { stroke-dashoffset: 36; }
   .anim.joue rect, .anim.joue text, .anim.joue path { animation: 4.8s 1 both; }
   @keyframes c1 { 0%,1% { fill: transparent; stroke: #1B1D1F } 4%,27% { fill: #B5562B; stroke: #B5562B } 30%,100% { fill: transparent; stroke: #B5562B } }
   @keyframes l1 { 0%,22% { stroke-dashoffset: 36 } 29%,100% { stroke-dashoffset: 0 } }
@@ -132,7 +133,7 @@
     <p class="lede">Nous repérons des bâtiments et des terrains qui ont déjà leur raccordement électrique et nous vérifions sur le terrain qu'un datacenter peut s'y installer. Nous en faisons un dossier qu'un hébergeur, un opérateur ou un investisseur peut instruire sans perdre de temps.</p>
     <a class="btn" href="#contact">Nous contacter</a>
     </div>
-    <svg class="anim joue" id="anim" viewBox="0 0 260 312" role="img" aria-label="Les quatre carrés du logo s'allument à tour de rôle et se relient : raccordé, vérifié, accepté, dérisqué">
+    <svg class="anim" id="anim" viewBox="0 0 260 312" role="img" aria-label="Les quatre carrés du logo s'allument à tour de rôle et se relient : raccordé, vérifié, accepté, dérisqué">
       <text class="e2" x="62" y="24" text-anchor="middle">VÉRIFIÉ</text><text class="e1" x="198" y="24" text-anchor="middle">RACCORDÉ</text>
       <rect class="e2" x="12" y="40" width="100" height="100"/><rect class="e1" x="148" y="40" width="100" height="100"/>
       <rect class="e3" x="12" y="176" width="100" height="100"/><rect class="e4" x="148" y="176" width="100" height="100"/>
@@ -240,16 +241,21 @@
   })();
 </script>
 <script>
-  // L'animation du haut de page joue une fois ; elle rejoue au survol ou au toucher.
+  // L'animation du haut de page joue une fois, quand les carrés apparaissent à l'écran ; elle rejoue au survol ou au toucher.
   (function () {
-    var a = document.getElementById('anim'), enCours = true;
-    setTimeout(function () { enCours = false; }, 4900);
-    function rejouer() {
+    var a = document.getElementById('anim'), enCours = false;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    function jouer() {
       if (enCours) return; enCours = true;
-      a.classList.remove('joue'); void a.getBoundingClientRect(); a.classList.add('joue');
+      a.classList.remove('attente', 'joue'); void a.getBoundingClientRect(); a.classList.add('joue');
       setTimeout(function () { enCours = false; }, 4900);
     }
-    a.addEventListener('mouseenter', rejouer); a.addEventListener('click', rejouer);
+    if ('IntersectionObserver' in window) {
+      a.classList.add('attente');
+      var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting) { o.disconnect(); jouer(); } }, { threshold: 0.6 });
+      o.observe(a);
+    } else { jouer(); }
+    a.addEventListener('mouseenter', jouer); a.addEventListener('click', jouer);
   })();
 </script>
 </body>
