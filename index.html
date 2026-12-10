@@ -159,13 +159,18 @@
     <p class="eyebrow">Contact</p>
     <h2>Nous écrire</h2>
     <p style="max-width:62ch;margin:0 0 30px">Vous êtes hébergeur, opérateur ou investisseur et vous cherchez de la capacité entre 3 et 10 MW en France. Dites-nous dans quelles zones et avec quelles exigences, nous vous répondons sous 2 jours ouvrés.</p>
-    <form id="f">
+    <form id="f" action="https://form.taxi/s/nncqdcf7" method="POST">
+      <input type="hidden" name="_subject" value="Message depuis melowdc.com">
+      <input type="hidden" name="_lang" value="fr">
+      <input type="hidden" name="_replyto" id="replyto" value="">
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div><label for="nom">Nom</label><input id="nom" name="nom" required autocomplete="name"></div>
       <div><label for="societe">Société</label><input id="societe" name="societe" required autocomplete="organization"></div>
       <div class="plein"><label for="email">Email</label><input id="email" name="email" type="email" required autocomplete="email"></div>
       <div class="plein"><label for="message">Votre besoin</label><textarea id="message" name="message" rows="5" required placeholder="Zones, puissance, calendrier…"></textarea></div>
-      <div class="bas"><button class="btn" type="submit">Envoyer</button><small>Vos coordonnées servent uniquement à vous répondre. Ou directement: <a href="mailto:contact@melowdc.com">contact@melowdc.com</a></small></div>
+      <div class="bas"><button class="btn" type="submit" id="envoyer">Envoyer</button><small>Vos coordonnées servent uniquement à vous répondre. Ou directement: <a href="mailto:contact@melowdc.com">contact@melowdc.com</a></small></div>
     </form>
+    <p id="retour" role="status" hidden style="max-width:62ch;margin:24px 0 0;padding:16px 18px;border:1.5px solid var(--graphite);background:var(--blanc)"></p>
   </div>
 </section>
 
@@ -180,13 +185,22 @@
 </footer>
 
 <script>
-  // Le formulaire ouvre un email pré-rempli.
-  document.getElementById('f').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var v = function (id) { return document.getElementById(id).value.trim(); };
-    var corps = v('message') + '\n\n' + v('nom') + '\n' + v('societe') + '\n' + v('email');
-    location.href = 'mailto:contact@melowdc.com?subject=' + encodeURIComponent('Demande — ' + v('societe')) + '&body=' + encodeURIComponent(corps);
-  });
+  // Envoi par Form.taxi sans quitter la page ; si le service ne répond pas, on propose l'adresse email.
+  (function () {
+    var f = document.getElementById('f'), b = document.getElementById('envoyer'), r = document.getElementById('retour');
+    f.addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('replyto').value = document.getElementById('email').value.trim();
+      b.disabled = true; b.textContent = 'Envoi…';
+      fetch(f.action, { method: 'POST', headers: { 'Accept': 'application/json' }, body: new FormData(f) })
+        .then(function (x) { return x.json(); })
+        .then(function (d) { if (!d.success) throw new Error(d.error_msg || 'refus'); 
+          f.hidden = true; r.hidden = false; r.textContent = 'Message envoyé. Nous vous répondons sous 2 jours ouvrés.'; })
+        .catch(function () {
+          b.disabled = false; b.textContent = 'Envoyer'; r.hidden = false;
+          r.innerHTML = "L'envoi n'a pas abouti. Vous pouvez nous écrire directement à <a href=\"mailto:contact@melowdc.com\">contact@melowdc.com</a>."; });
+    });
+  })();
 </script>
 </body>
 </html>
